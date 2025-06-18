@@ -2,7 +2,7 @@ Voici un exemple de **README.md** clair et professionnel pour ton chatbot santé
 
 ---
 
-# 🩺 Sanobot – Chatbot Santé avec OpenAI & Streamlit
+# 🩺 Sanobot – Sanobot Santé avec OpenAI & Streamlit
 
 Sanobot est un assistant virtuel de santé développé en Python avec **Streamlit** et l’API **OpenAI**. Il répond à des questions générales sur la santé, analyse des images médicales (comme des photos de peau), et fonctionne en **français** et en **anglais**.
 
