@@ -9,16 +9,17 @@ client = openai.OpenAI(api_key=openai_api_key)
 
 st.set_page_config(page_title="🎱 Chatbot OpenAI", layout="wide")
 
+
 langue = st.sidebar.selectbox("🌐 Langue / Language", ["Français", "English"])
+
 
 if "langue_active" not in st.session_state:
     st.session_state.langue_active = langue
     st.session_state.messages = None
-
-if st.session_state.langue_active != langue:
+elif st.session_state.langue_active != langue:
     st.session_state.langue_active = langue
     st.session_state.messages = None
-    
+
 
 texts = {
     "Français": {
@@ -47,21 +48,25 @@ texts = {
 
 t = texts[langue]
 
+
 if st.session_state.messages is None:
     st.session_state.messages = [{"role": "system", "content": t["system_msg"]}]
+
 
 st.title(t["title"])
 st.markdown(t["intro"])
 
+
 with st.expander(t["suggestions_title"], expanded=False):
-    for question in t["suggestions"]:
-        if st.button(question):
+    for i, question in enumerate(t["suggestions"]):
+        if st.button(question, key=f"suggestion_{i}"):
             st.session_state.messages.append({"role": "user", "content": question})
             response = client.chat.completions.create(
                 model="gpt-4o-mini",
                 messages=st.session_state.messages
             )
             message = response.choices[0].message.content
+
             if langue == "Français":
                 translated_message = message
             else:
@@ -73,15 +78,18 @@ with st.expander(t["suggestions_title"], expanded=False):
                     ]
                 )
                 translated_message = translation_response.choices[0].message.content
+
             st.session_state.messages.append({"role": "assistant", "content": translated_message})
-            st.experimental_rerun()
+            st.experimental_set_query_params(refresh="true")  
+            st.markdown(translated_message)
+
 
 for msg in st.session_state.messages[1:]:
     with st.chat_message(msg["role"]):
         st.markdown(msg["content"])
 
-user_input = st.chat_input(t["input"])
 
+user_input = st.chat_input(t["input"])
 if user_input:
     st.chat_message("user").markdown(user_input)
     st.session_state.messages.append({"role": "user", "content": user_input})
@@ -93,6 +101,7 @@ if user_input:
                 messages=st.session_state.messages
             )
             message = response.choices[0].message.content
+
             if langue == "Français":
                 translated_message = message
             else:
@@ -104,6 +113,7 @@ if user_input:
                     ]
                 )
                 translated_message = translation_response.choices[0].message.content
+
             st.markdown(translated_message)
 
     st.session_state.messages.append({"role": "assistant", "content": translated_message})
