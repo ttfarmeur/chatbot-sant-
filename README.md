@@ -72,5 +72,3 @@ Projet sous licence MIT.
 © 2025 – Développé par Aloÿs
 
 ---
-
-Souhaite-tu que je te génère également un `requirements.txt` ?
