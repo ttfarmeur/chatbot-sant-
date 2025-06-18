@@ -69,11 +69,6 @@ Sanobot est un **outil informatif**. Il ne fournit **aucun diagnostic médical**
 
 ---
 
-## 📸 Aperçu
-
-![Screenshot](assets/sanobot_screenshot.png) *(Ajoute une capture d’écran si tu en as une)*
-
----
 
 ## 📄 Licence
 
